@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact us | Jupiter Law Limited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page-inquiry">
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="assets/logo.png" alt="Jupiter Law Limited" class="logo__img" />
+    </a>
+    <nav class="nav">
+      <a href="index.html#who-we-are">Who we are</a>
+      <a href="index.html#our-speciality">Our speciality</a>
+      <a href="index.html#articles">Articles</a>
+      <a href="index.html#case-studies">Case studies</a>
+      <a href="inquiry.html" class="nav__cta">Contact us</a>
+    </nav>
+    <button type="button" class="menu-btn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="inquiry-main">
+    <section class="inquiry-section">
+      <span class="section__tag">Contact</span>
+      <h1 class="section__title">Send an enquiry</h1>
+      <p class="section__sub">Complete the form below and we’ll get back to you shortly.</p>
+
+      <form class="inquiry-form" id="inquiry-form" action="#" method="post">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" placeholder="Your phone number" />
+        </div>
+        <div class="form-group">
+          <label for="enquiry">Enquiry</label>
+          <textarea id="enquiry" name="enquiry" rows="6" required placeholder="Please describe your matter in as much detail as you can..."></textarea>
+        </div>
+        <div class="form-group form-group--checkbox">
+          <input type="checkbox" id="consent" name="consent" required />
+          <label for="consent">I consent to Jupiter Law Limited storing and using my details to respond to this enquiry and in accordance with your privacy policy.</label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Submit enquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__copy">© 2025 Jupiter Law Limited. All rights reserved.</p>
+    <div class="footer__links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('inquiry-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var consent = document.getElementById('consent');
+      if (!consent.checked) {
+        alert('Please tick the consent box before submitting.');
+        return;
+      }
+      alert('Thank you. Your enquiry has been submitted. We will be in touch soon.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
